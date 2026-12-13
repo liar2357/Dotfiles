@@ -8,7 +8,7 @@ hosts = [
     ("WNDG-2011", {"tmux": False, "mosh": False}),
     ("WNVS-2604", {"tmux": False, "mosh": False}),
     ("FBVS-2606", {"tmux": False, "mosh": False}),
-    ("DLVD-2610", {"tmux": True, "mosh": False}),
+    ("DLVD-2610", {"tmux": True, "mosh": True}),
 ]
 
 
