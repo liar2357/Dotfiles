@@ -1,11 +1,8 @@
-return{
-    "LudoPinelli/comment-box.nvim",
-    cmd = { "CBline", "CBbox" }, -- コマンド起動
-    keys = {
-        { "<Leader>cb", "<Cmd>CBbox<CR>", desc = "Comment Box" },
-        { "<Leader>cl", "<Cmd>CBline<CR>", desc = "Comment Line" },
-    },
-    config = function()
-        -- 特別設定不要なケースが多いです
-    end,
+return {
+  "LudoPinelli/comment-box.nvim",
+  cmd = { "CBline", "CBbox" },
+  keys = {
+    { "<Leader>cb", "<Cmd>CBbox<CR>", desc = "コメント枠を作成" },
+    { "<Leader>cl", "<Cmd>CBline<CR>", desc = "コメントの区切り線を作成" },
+  },
 }
