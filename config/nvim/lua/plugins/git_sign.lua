@@ -60,7 +60,7 @@ return {
           else
             gs.nav_hunk("next")
           end
-        end, { desc = "Next Git hunk" })
+        end, { desc = "次の変更箇所に移動" })
 
         map("n", "[c", function()
           if vim.wo.diff then
@@ -68,30 +68,30 @@ return {
           else
             gs.nav_hunk("prev")
           end
-        end, { desc = "Previous Git hunk" })
+        end, { desc = "前の変更箇所に移動" })
 
         -- ステージ / リセット
-        map("n", "<leader>hs", gs.stage_hunk, { desc = "Stage hunk" })
-        map("n", "<leader>hr", gs.reset_hunk, { desc = "Reset hunk" })
+        map("n", "<leader>hs", gs.stage_hunk, { desc = "変更箇所をステージ" })
+        map("n", "<leader>hr", gs.reset_hunk, { desc = "変更箇所を破棄" })
         map("v", "<leader>hs", function()
           gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
-        end, { desc = "Stage hunk (visual)" })
+        end, { desc = "選択範囲をステージ" })
         map("v", "<leader>hr", function()
           gs.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
-        end, { desc = "Reset hunk (visual)" })
+        end, { desc = "選択範囲の変更を破棄" })
 
         -- プレビュー
-        map("n", "<leader>hp", gs.preview_hunk, { desc = "Preview hunk" })
+        map("n", "<leader>hp", gs.preview_hunk, { desc = "変更箇所をプレビュー" })
 
         -- Blame トグル
-        map("n", "<leader>hb", gs.toggle_current_line_blame, { desc = "Toggle current line blame" })
+        map("n", "<leader>hb", gs.toggle_current_line_blame, { desc = "現在行の変更者表示を切り替え" })
 
         -- 差分を Quickfix リスト or Loclist に出す
-        map("n", "<leader>hq", gs.setqflist, { desc = "Set QF list for git hunks" })
-        map("n", "<leader>hl", gs.setloclist, { desc = "Set Loc list for git hunks" })
+        map("n", "<leader>hq", gs.setqflist, { desc = "変更箇所をクイックフィックス一覧に登録" })
+        map("n", "<leader>hl", gs.setloclist, { desc = "変更箇所をロケーションリストに登録" })
 
         -- テキストオブジェクト (hunk) 選択
-        map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", { desc = "Select Git hunk" })
+        map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", { desc = "変更箇所を選択" })
       end,
     })
   end,

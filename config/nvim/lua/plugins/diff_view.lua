@@ -81,14 +81,19 @@ return {
 
       keymaps = {
         view = {
-          { "n", "<leader>e", actions.focus_files, { desc = "Focus files panel" } },
-          { "n", "<leader>b", actions.toggle_files, { desc = "Toggle files panel" } },
-          { "n", "g<C-x>", actions.cycle_layout, { desc = "Cycle layout" } },
+          { "n", "<leader>e", actions.focus_files, { desc = "ファイル一覧に移動" } },
+          { "n", "<leader>b", actions.toggle_files, { desc = "ファイル一覧を開閉" } },
+          { "n", "g<C-x>", actions.cycle_layout, { desc = "差分のレイアウトを切り替え" } },
         },
         file_panel = {
-          { "n", "o", actions.toggle_flatten_dirs },
-          { "n", "<C-u>", actions.scroll_view(-0.25) },
-          { "n", "<C-d>", actions.scroll_view(0.25) },
+          {
+            "n",
+            "o",
+            actions.toggle_flatten_dirs,
+            { desc = "空ディレクトリのまとめ表示を切り替え" },
+          },
+          { "n", "<C-u>", actions.scroll_view(-0.25), { desc = "差分を上にスクロール" } },
+          { "n", "<C-d>", actions.scroll_view(0.25), { desc = "差分を下にスクロール" } },
         },
       },
     })

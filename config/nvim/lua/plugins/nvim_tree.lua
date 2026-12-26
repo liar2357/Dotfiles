@@ -80,16 +80,18 @@ return {
       },
       on_attach = function(bufnr)
         local api = require("nvim-tree.api")
-        local opts = { buffer = bufnr, noremap = true, silent = true }
+        local function opts(desc)
+          return { buffer = bufnr, silent = true, desc = desc }
+        end
 
         -- 標準の Enter は `api.node.open.edit` で開く（通常ウィンドウ）
-        vim.keymap.set("n", "<CR>", api.node.open.edit, opts)
+        vim.keymap.set("n", "<CR>", api.node.open.edit, opts("ファイルを開く"))
         -- 垂直分割で開く
-        vim.keymap.set("n", "v", api.node.open.vertical, opts)
+        vim.keymap.set("n", "v", api.node.open.vertical, opts("左右に分割して開く"))
         -- 水平分割で開く
-        vim.keymap.set("n", "h", api.node.open.horizontal, opts)
+        vim.keymap.set("n", "h", api.node.open.horizontal, opts("上下に分割して開く"))
         -- タブで開く
-        vim.keymap.set("n", "t", api.node.open.tab, opts)
+        vim.keymap.set("n", "t", api.node.open.tab, opts("新しいタブで開く"))
       end,
     })
   end,
