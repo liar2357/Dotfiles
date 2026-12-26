@@ -10,7 +10,7 @@
 | シェルの起動処理・別名 | [Zsh](../shell/zsh/.zshrc) または [PowerShell](../shell/powershell/Microsoft.PowerShell_profile.ps1) | `hosts/` と `shell/COMMON/` |
 | 画面・キー割り当て | [hyprland.lua](../config/hypr/hyprland.lua) | `config/hypr/host/` と `config/hypr/common/` |
 | バーの表示 | [autoreroad-waybar](../scripts/bin/autoreroad-waybar) | `hosts/<hostname>/waybar/` |
-| エディタ・補完 | [init.lua](../config/nvim/init.lua) | [プラグイン登録一覧](../config/nvim/lua/plugins/init.lua) |
+| エディタ・補完 | [init.lua](../config/nvim/init.lua) | [プラグイン定義](../config/nvim/lua/plugins/)・[キー操作](../config/nvim/manual.md) |
 | コマンドの動作 | [scripts/bin/](../scripts/bin/) | 関数は `scripts/app/`、共通処理は `scripts/lib/` |
 | OS・パッケージ | [flake.nix](../flake.nix) | `nix/nixos/`、Flatpak は `packages/flatpak/` |
 
@@ -123,27 +123,30 @@ Zsh は `CONTAINER_ID` が空でなければ `distrobox`、それ以外は `$HOS
 
 ### Neovim の起動と機能設定
 
-通常版では基本キーを先に読み、VS Code 外で `config.lazy`、配色、`config.plugin_conf_init`、プラグイン用キー、ファイル種別の順に初期化する。
+通常版の `init.lua` はオプションと基本キーを読み、VS Code 内ではそこで終了する。単体起動では自動コマンド、ファイル種別、lazy.nvim、配色、用途別キーの順に読み込む。軽量版は独立した設定を持つ。
 
 | ファイル | 役割 |
 | --- | --- |
 | [`config/nvim-lite/init.lua`](../config/nvim-lite/init.lua)<br>[`config/nvim-lite/lua/keymaps/main.lua`](../config/nvim-lite/lua/keymaps/main.lua) | 軽量版の起動設定とキー割り当て |
 | [`config/nvim/manual.md`](../config/nvim/manual.md) | 操作メモ |
 | [`config/nvim/init.lua`](../config/nvim/init.lua) | 通常版の起動、実行環境の判定、各モジュールの読み込み |
-| [`config/nvim/lua/keymaps/main.lua`](../config/nvim/lua/keymaps/main.lua)<br>[`config/nvim/lua/keymaps/plugins.lua`](../config/nvim/lua/keymaps/plugins.lua) | 基本操作とプラグイン用のキー割り当て |
+| [`config/nvim/lua/keymaps/main.lua`](../config/nvim/lua/keymaps/main.lua) | 基本操作と VS Code 用の代替キー |
+| [`config/nvim/lua/keymaps/editing.lua`](../config/nvim/lua/keymaps/editing.lua) | 編集、整形、実行、Markdown モードの呼び出し |
+| [`config/nvim/lua/keymaps/navigation.lua`](../config/nvim/lua/keymaps/navigation.lua) | 移動、バッファ、検索、ファイルツリー |
+| [`config/nvim/lua/keymaps/git.lua`](../config/nvim/lua/keymaps/git.lua) | Git 差分、履歴、LazyGit |
+| [`config/nvim/lua/keymaps/ui.lua`](../config/nvim/lua/keymaps/ui.lua) | 表示切り替え、通知、折り畳み |
+| [`config/nvim/lua/config/options.lua`](../config/nvim/lua/config/options.lua) | リーダーキー、基本オプション、クリップボード、シェル |
+| [`config/nvim/lua/config/autocmds.lua`](../config/nvim/lua/config/autocmds.lua) | 最後の通常ウィンドウを閉じるときの補助ウィンドウ処理 |
+| [`config/nvim/lua/config/lazy.lua`](../config/nvim/lua/config/lazy.lua) | lazy.nvim の導入と plugins の自動読み込み |
+| [`config/nvim/lua/config/filetypes.lua`](../config/nvim/lua/config/filetypes.lua) | MDX の識別と Markdown パーサーの関連付け |
+| [`config/nvim/lua/config/lualine_submode.lua`](../config/nvim/lua/config/lualine_submode.lua) | ステータス行に渡すモード名 |
 | [`config/nvim/lua/color/ts_highlight_pastel.lua`](../config/nvim/lua/color/ts_highlight_pastel.lua)<br>[`config/nvim/lua/color/ts_highlight_vsc.lua`](../config/nvim/lua/color/ts_highlight_vsc.lua) | Tree-sitter の配色候補と選択中の VSC 配色 |
-| [`config/nvim/lua/config/lazy.lua`](../config/nvim/lua/config/lazy.lua)<br>[`config/nvim/lua/plugins/init.lua`](../config/nvim/lua/plugins/init.lua) | lazy.nvim の初期化と、読み込むプラグイン定義の列挙 |
-| [`config/nvim/lua/config/filetypes.lua`](../config/nvim/lua/config/filetypes.lua) | ファイル種別の設定 |
-| [`config/nvim/lua/config/plugin_conf_init.lua`](../config/nvim/lua/config/plugin_conf_init.lua) | ステータス行、ファイルツリー、端末、Git 差分関連の設定を一括で読む |
-| [`config/nvim/lua/config/lualine_conf.lua`](../config/nvim/lua/config/lualine_conf.lua)<br>[`config/nvim/lua/config/lualine_submode.lua`](../config/nvim/lua/config/lualine_submode.lua) | ステータス行とサブモード表示 |
-| [`config/nvim/lua/config/diff_view_conf.lua`](../config/nvim/lua/config/diff_view_conf.lua)<br>[`config/nvim/lua/config/git_sign_conf.lua`](../config/nvim/lua/config/git_sign_conf.lua) | 差分ビューと Git の変更箇所表示 |
-| [`config/nvim/lua/config/nvim_tree_conf.lua`](../config/nvim/lua/config/nvim_tree_conf.lua)<br>[`config/nvim/lua/config/toggle_term_conf.lua`](../config/nvim/lua/config/toggle_term_conf.lua) | ファイルツリーと組み込み端末 |
-| [`config/nvim/lua/config/run_sm_conf.lua`](../config/nvim/lua/config/run_sm_conf.lua) | ファイル種別に応じたコマンドを ToggleTerm で実行 |
-| [`config/nvim/lua/config/md_sm_conf.lua`](../config/nvim/lua/config/md_sm_conf.lua)<br>[`config/nvim/lua/config/markdown_utils.lua`](../config/nvim/lua/config/markdown_utils.lua)<br>[`config/nvim/lua/config/md_table.lua`](../config/nvim/lua/config/md_table.lua) | Markdown サブモードと、そこから使う編集・表操作の関数 |
+| [`config/nvim/lua/config/run.lua`](../config/nvim/lua/config/run.lua) | ファイル種別に応じたコマンドを ToggleTerm で実行 |
+| [`config/nvim/lua/config/markdown.lua`](../config/nvim/lua/config/markdown.lua)<br>[`config/nvim/lua/config/markdown_utils.lua`](../config/nvim/lua/config/markdown_utils.lua)<br>[`config/nvim/lua/config/md_table.lua`](../config/nvim/lua/config/md_table.lua) | Markdown サブモードと、そこから使う編集・表操作の関数 |
 
 ### Neovim のプラグイン定義
 
-各ファイルはプラグインの定義。登録の有無は `lua/plugins/init.lua` で確認する。
+lazy.nvim が `lua/plugins/*.lua` を自動検出する。追加時は各ファイルで定義を返し、依存関係・読み込み条件・初期化をまとめる。共通キーは `lua/keymaps/` に置く。特定のバッファや画面だけで使うキー、補完操作、遅延読み込みの起点となるキーは各プラグイン側に置く。
 
 | ファイル | 役割 |
 | --- | --- |
@@ -173,7 +176,6 @@ Zsh は `CONTAINER_ID` が空でなければ `distrobox`、それ以外は `$HOS
 | [`config/nvim/lua/plugins/operator_conv_case.lua`](../config/nvim/lua/plugins/operator_conv_case.lua) | 大文字・小文字変換 |
 | [`config/nvim/lua/plugins/operator_replace.lua`](../config/nvim/lua/plugins/operator_replace.lua) | 範囲の置換 |
 | [`config/nvim/lua/plugins/operator_user.lua`](../config/nvim/lua/plugins/operator_user.lua) | 独自オペレータの定義 |
-| [`config/nvim/lua/plugins/playground.lua`](../config/nvim/lua/plugins/playground.lua) | 構文木の調査 |
 | [`config/nvim/lua/plugins/plenary.lua`](../config/nvim/lua/plugins/plenary.lua) | 共通Luaライブラリ |
 | [`config/nvim/lua/plugins/repeat.lua`](../config/nvim/lua/plugins/repeat.lua) | 操作の繰り返し |
 | [`config/nvim/lua/plugins/scrollbar.lua`](../config/nvim/lua/plugins/scrollbar.lua) | スクロールバー |
@@ -182,7 +184,7 @@ Zsh は `CONTAINER_ID` が空でなければ `distrobox`、それ以外は `$HOS
 | [`config/nvim/lua/plugins/telescope.lua`](../config/nvim/lua/plugins/telescope.lua) | ファジー検索 |
 | [`config/nvim/lua/plugins/toggle_term.lua`](../config/nvim/lua/plugins/toggle_term.lua) | 端末 |
 | [`config/nvim/lua/plugins/translator.lua`](../config/nvim/lua/plugins/translator.lua) | 翻訳 |
-| [`config/nvim/lua/plugins/treesitter.lua`](../config/nvim/lua/plugins/treesitter.lua) | 構文解析 |
+| [`config/nvim/lua/plugins/treesitter.lua`](../config/nvim/lua/plugins/treesitter.lua) | パーサー導入、ファイル種別ごとの強調表示、旧 TSPlaygroundToggle の互換処理 |
 | [`config/nvim/lua/plugins/treesj.lua`](../config/nvim/lua/plugins/treesj.lua) | コードの分割・結合 |
 | [`config/nvim/lua/plugins/trouble.lua`](../config/nvim/lua/plugins/trouble.lua) | 診断一覧 |
 | [`config/nvim/lua/plugins/ts_context.lua`](../config/nvim/lua/plugins/ts_context.lua) | 構文上の文脈表示 |

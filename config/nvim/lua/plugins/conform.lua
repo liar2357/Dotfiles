@@ -67,7 +67,8 @@ return {
 
       format_on_save = {
         timeout_ms = 10000,
-        lsp_fallback = true,
+        stop_after_first = true,
+        lsp_format = "fallback",
       },
     })
   end,

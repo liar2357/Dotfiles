@@ -1,45 +1,35 @@
-local function Map(mode, lhs, rhs, opts)
-  local options = { noremap = true}
-  if opts then
-    options = vim.tbl_extend("force", options, opts)
-  end
-  vim.keymap.set(mode, lhs, rhs, options)
-end
+local map = vim.keymap.set
+map("n", "<C-s>", ":w<CR>")
+map("n", "<C-v>", '"+p')
+map("n", "p", "]p")
 
+map({ "n", "v" }, "H", "0")
+map({ "n", "v" }, "J", "10j")
+map({ "n", "v" }, "K", "10k")
+map({ "n", "v" }, "L", "$")
 
-Map('n','<C-s>',':w<CR>')
-Map('n','<C-d>','<C-x>')
-Map('n','<C-v>','"+p')
-Map('n','p',']p')
+map("n", "<CR>", "o<Esc>")
+map("n", "<S-CR>", "<S-o><Esc>")
+map("n", "<BS>", "i<BS><Esc>")
+map("n", "U", "<C-r>")
 
-Map('n','H','0')
-Map('n','J','10j')
-Map('n','K','10k')
-Map('n','L','$')
+map("i", "jk", "<Esc>")
 
-Map('n','<CR>','o<Esc>')
-Map('n','<S-CR>','<S-o><Esc>')
-Map('n','<BS>','i<BS><Esc>')
-Map('n','U','<C-r>')
-Map('n','==',"gg=G''")
+map("v", "v", "<C-v>")
+map("v", "<C-c>", '"+y')
+map("v", "<C-x>", '"+d')
+map("v", ",", "<Esc>ggVG")
+map("v", "jk", "<Esc>")
 
-Map('i','jk','<Esc>')
-
-Map('v','v','<C-v>')
-Map('v','<C-c>','"+y')
-Map('v','<C-x>','"+d')
-Map('v',',','<Esc>ggVG')
-Map('v','jk','<Esc>')
-
-Map('v','H','0')
-Map('v','J','10j')
-Map('v','K','10k')
-Map('v','L','$')
-
-vim.keymap.set("n", "<leader>nf", function()
-  vim.cmd("enew")      -- 空の新規バッファ
+map("n", "<leader>nf", function()
+  vim.cmd("enew") -- 空の新規バッファ
   vim.cmd("startinsert") -- すぐ入力モード
 end, { desc = "New file (buffer)" })
 
-Map('n','<C-w>v',':vs<CR>')
-Map('n','<C-w>h',':sp<CR>')
+map("n", "<C-w>v", ":vs<CR>")
+map("n", "<C-w>h", ":sp<CR>")
+-- 通常版では Dial と Conform が担当する。
+if vim.g.vscode ~= nil then
+  map("n", "<C-d>", "<C-x>")
+  map("n", "==", "gg=G''")
+end
