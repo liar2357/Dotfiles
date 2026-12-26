@@ -137,12 +137,15 @@ Zsh は `CONTAINER_ID` が空でなければ `distrobox`、それ以外は `$HOS
 | [`config/nvim/lua/keymaps/ui.lua`](../config/nvim/lua/keymaps/ui.lua) | 表示切り替え、通知、折り畳み |
 | [`config/nvim/lua/config/options.lua`](../config/nvim/lua/config/options.lua) | リーダーキー、基本オプション、クリップボード、シェル |
 | [`config/nvim/lua/config/autocmds.lua`](../config/nvim/lua/config/autocmds.lua) | 最後の通常ウィンドウを閉じるときの補助ウィンドウ処理 |
+| [`config/nvim/lua/config/keymap_search.lua`](../config/nvim/lua/config/keymap_search.lua) | 現在のモードで有効な日本語のキー説明を Telescope で部分一致検索し、選択した操作を元の画面で実行 |
 | [`config/nvim/lua/config/lazy.lua`](../config/nvim/lua/config/lazy.lua) | lazy.nvim の導入と plugins の自動読み込み |
 | [`config/nvim/lua/config/filetypes.lua`](../config/nvim/lua/config/filetypes.lua) | MDX の識別と Markdown パーサーの関連付け |
 | [`config/nvim/lua/config/lualine_submode.lua`](../config/nvim/lua/config/lualine_submode.lua) | ステータス行に渡すモード名 |
 | [`config/nvim/lua/color/ts_highlight_pastel.lua`](../config/nvim/lua/color/ts_highlight_pastel.lua)<br>[`config/nvim/lua/color/ts_highlight_vsc.lua`](../config/nvim/lua/color/ts_highlight_vsc.lua) | Tree-sitter の配色候補と選択中の VSC 配色 |
 | [`config/nvim/lua/config/run.lua`](../config/nvim/lua/config/run.lua) | ファイル種別に応じたコマンドを ToggleTerm で実行 |
 | [`config/nvim/lua/config/markdown.lua`](../config/nvim/lua/config/markdown.lua)<br>[`config/nvim/lua/config/markdown_utils.lua`](../config/nvim/lua/config/markdown_utils.lua)<br>[`config/nvim/lua/config/md_table.lua`](../config/nvim/lua/config/md_table.lua) | Markdown サブモードと、そこから使う編集・表操作の関数 |
+
+キーの説明は各定義の `desc` に日本語で記載する。which-key.nvim は通常・選択・オペレータ待機モードで入力途中の候補を表示する。`Space f k` は通常・選択モードから検索を開き、同じキーでは現在のバッファの定義を優先する。挿入モードの Space はヒントや検索の起点にしない。
 
 ### Neovim のプラグイン定義
 
@@ -190,6 +193,7 @@ lazy.nvim が `lua/plugins/*.lua` を自動検出する。追加時は各ファ�
 | [`config/nvim/lua/plugins/ts_context.lua`](../config/nvim/lua/plugins/ts_context.lua) | 構文上の文脈表示 |
 | [`config/nvim/lua/plugins/ts_text_obj.lua`](../config/nvim/lua/plugins/ts_text_obj.lua) | 構文単位のテキストオブジェクト |
 | [`config/nvim/lua/plugins/ufo.lua`](../config/nvim/lua/plugins/ufo.lua) | 折り畳み |
+| [`config/nvim/lua/plugins/which_key.lua`](../config/nvim/lua/plugins/which_key.lua) | which-key.nvim の表示条件、待ち時間、プレフィックスごとの日本語グループ名 |
 | [`config/nvim/lua/plugins/winresizer.lua`](../config/nvim/lua/plugins/winresizer.lua) | ウィンドウサイズ変更 |
 
 ### Ranger・文書変換・Flatpak

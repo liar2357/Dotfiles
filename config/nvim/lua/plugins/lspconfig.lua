@@ -6,9 +6,14 @@ return {
     vim.api.nvim_create_autocmd("LspAttach", {
       callback = function(args)
         local bufnr = args.buf
-        vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = bufnr })
-        vim.keymap.set("n", "gr", vim.lsp.buf.references, { buffer = bufnr })
-        vim.keymap.set("n", "<C-i>", vim.lsp.buf.hover, { buffer = bufnr })
+        vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = bufnr, desc = "定義に移動" })
+        vim.keymap.set("n", "gr", vim.lsp.buf.references, { buffer = bufnr, desc = "参照一覧を表示" })
+        vim.keymap.set(
+          "n",
+          "<C-i>",
+          vim.lsp.buf.hover,
+          { buffer = bufnr, desc = "カーソル位置のドキュメントを表示" }
+        )
       end,
     })
 
