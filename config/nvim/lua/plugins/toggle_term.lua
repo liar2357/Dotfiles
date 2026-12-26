@@ -10,7 +10,7 @@ return {
       shade_terminals = true,
       shading_factor = 2,
       start_in_insert = true,
-      insert_mappings = true,
+      insert_mappings = false, -- 挿入中の Space をリーダーキーとして待ち受けない
       terminal_mappings = true,
       persist_size = true,
       direction = "horizontal",
