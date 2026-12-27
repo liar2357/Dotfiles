@@ -225,12 +225,14 @@ bindsym $mod+Shift+r mode "resize"
 # Status Bar:
 #
 # Read `man 5 sway-bar` for more information about this section.
-bar {
-    position top
-    swaybar_command waybar
-}
 
 # autostart
+exec waybar
 exec swaync
+exec pipewire
+
+exec dbus-update-environment WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+
+
 
 include /etc/sway/config.d/*
