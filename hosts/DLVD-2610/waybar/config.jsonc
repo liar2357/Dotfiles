@@ -1,0 +1,121 @@
+{
+  "layer": "top",
+  "position": "top",
+
+  "modules-left": [
+    "custom/power",
+    "custom/l-sep-power",
+    "group/system-info", 
+    "custom/l-edge",
+  ],
+  "modules-center": [
+    "custom/r-edge",	  
+    "sway/window",
+    "custom/l-edge",
+  ],
+  "modules-right": [
+    "custom/r-edge",
+    "sway/workspaces",
+    "custom/r-sep",
+    "custom/clock",
+    "custom/r-sep",
+    "custom/notify",
+  ],
+
+  // -- セパレータ --
+  "custom/l-edge": {
+    "format": "",
+  },
+  "custom/r-edge": {
+    "format": "",
+  },
+  "custom/l-sep": {
+    "format": "",
+  },
+  "custom/l-sep-power": {
+    "format": "",
+  },
+  "custom/r-sep": {
+    "format": "",
+  },
+
+  "custom/clock": {
+    "exec": "date '+%H:%M:%S'",
+    "interval": 1,
+    "format": "{}",
+    "tooltip": false,
+  },
+
+  "group/system-info": {
+    // stacked vertically if bar is top/bottom
+    "orientation": "horizontal",
+    "modules": [
+      "cpu",
+      "custom/l-sep",
+      "memory",
+      "custom/l-sep",
+      "disk",
+      "custom/l-sep",
+      "network",
+    ],
+
+    // optional: drawer を使って hover で展開
+    "drawer": {
+      "transition-duration": 150,
+      "children-class": "hidden",
+      "click-to-reveal": true,
+    },
+  },
+
+  // individual module configs...
+  "cpu": {
+    "interval": 3,
+    "format": "󰻠 {usage}%:{avg_frequency}GHz",
+  },
+
+  "memory": {
+    "interval": 3,
+    "format": "󰍛 {percentage}%",
+  },
+
+  "disk": {
+    "path": "/",
+    "interval": 15,
+    "format": "󰋊 {percentage_used}%",
+  },
+
+  "temperature": {
+    "interval": 3,
+    "format": " {temperatureC}°C",
+  },
+
+  "network": {
+    "format-wifi": " {signalStrength}% ↓{bandwidthDownBits} ↑{bandwidthUpBits}",
+    "format-ethernet": " ↓{bandwidthDownBits}↑{bandwidthUpBits}",
+    "format-disconnected": "  Disconnected",
+    "tooltip-format": "{ifname}({essid}): {ipaddr}/{cidr}",
+    "interval": 3,
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "tooltip-format": "Power",
+    "on-click": "wlogout",
+  },
+
+  "custom/notify": {
+    "format": "",
+    "on-click": "swaync-client -t",
+  },
+
+  "sway/workspaces": {
+    "all-outputs": false,
+    "disable-scroll": true,
+    "format": "{name}",
+  },
+  "sway/window": {
+    "max-length": 60,
+    "separate-outputs": true
+  },
+
+}

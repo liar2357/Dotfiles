@@ -72,16 +72,18 @@ output Virtual-1 mode 1280x720
 #
 # Basics:
 #
-    # Start a terminal
-    bindsym $mod+t exec $term
-
     # Kill focused window
     bindsym $mod+q kill
+
+    # Start a terminal
+    bindsym $mod+t exec $term
 
     # Start your launcher
     bindsym $mod+r exec $menu
 
     bindsym $mod+n exec swaync-client -t
+
+    bindsym $mod+Shift+p exec wlogout
 
     # Drag floating windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
@@ -221,10 +223,7 @@ bindsym $mod+Shift+r mode "resize"
     # Special key to take a screenshot with grim
     bindsym Print exec grim
 
-#
 # Status Bar:
-#
-# Read `man 5 sway-bar` for more information about this section.
 bar {
     position top
     swaybar_command waybar
