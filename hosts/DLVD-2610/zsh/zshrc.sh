@@ -1,6 +1,13 @@
 # Start Sway automatically on the first virtual console
 if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
-    exec dbus-run-session sway
+	unset LC_ALL
+
+	export LANG=ja_JP.UTF-8
+	export XDG_CURRENT_DESKTOP=sway
+	export XDG_SESSION_DESKTOP=sway
+	export XDG_SWSSION_TYPE=wayland
+
+	exec dbus-run-session sway
 fi
 
 if [[ -z "$ZSH_FIRST_SHELL" ]]; then
@@ -58,4 +65,3 @@ if [ -n "$TMUX" ]; then
 	tmux ls
 	echo ""
 fi
-

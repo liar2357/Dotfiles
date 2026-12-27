@@ -1,7 +1,7 @@
 -- lua/config/lazy.lua
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
-  vim.fn.system({
+if not vim.uv.fs_stat(lazypath) then
+  local output = vim.fn.system({
     "git",
     "clone",
     "--filter=blob:none",
@@ -9,31 +9,13 @@ if not vim.loop.fs_stat(lazypath) then
     "https://github.com/folke/lazy.nvim.git",
     lazypath,
   })
+  if vim.v.shell_error ~= 0 then
+    error("lazy.nvim clone failed: " .. output)
+  end
 end
 vim.opt.rtp:prepend(lazypath)
 
--- リーダーキー（好みで）を設定
-
 require("lazy").setup({
-  spec = {
-    -- プラグイン定義の読み込み
-    require("plugins.init"),
-  },
-  checker = { enabled = true },  -- 更新チェックを有効化（任意）
-  -- 他オプションあれば追加可能
+  spec = { { import = "plugins" } },
+  checker = { enabled = true },
 })
-
-
-vim.api.nvim_create_autocmd({"BufReadPost", "BufNewFile"}, {
-  callback = function()
-    local ft      = vim.bo.filetype
-    local parser  = vim.treesitter.get_parser(0, ft, { error = false })
-    local has_parser = (parser and next(parser) ~= nil)
-
-    if has_parser then
-      vim.treesitter.start(0, ft)
-    end
-  end,
-})
-
-

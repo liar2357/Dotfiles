@@ -1,45 +1,35 @@
-local function Map(mode, lhs, rhs, opts)
-  local options = { noremap = true}
-  if opts then
-    options = vim.tbl_extend("force", options, opts)
-  end
-  vim.keymap.set(mode, lhs, rhs, options)
-end
+local map = vim.keymap.set
+map("n", "<C-s>", ":w<CR>", { desc = "ファイルを保存" })
+map("n", "<C-v>", '"+p', { desc = "クリップボードから貼り付け" })
+map("n", "p", "]p", { desc = "インデントを合わせて貼り付け" })
 
+map({ "n", "v" }, "H", "0", { desc = "行頭に移動" })
+map({ "n", "v" }, "J", "10j", { desc = "10 行下に移動" })
+map({ "n", "v" }, "K", "10k", { desc = "10 行上に移動" })
+map({ "n", "v" }, "L", "$", { desc = "行末に移動" })
 
-Map('n','<C-s>',':w<CR>')
-Map('n','<C-d>','<C-x>')
-Map('n','<C-v>','"+p')
-Map('n','p',']p')
+map("n", "<CR>", "o<Esc>", { desc = "下に空行を追加" })
+map("n", "<S-CR>", "<S-o><Esc>", { desc = "上に空行を追加" })
+map("n", "<BS>", "i<BS><Esc>", { desc = "直前の文字を削除" })
+map("n", "U", "<C-r>", { desc = "やり直す" })
 
-Map('n','H','0')
-Map('n','J','10j')
-Map('n','K','10k')
-Map('n','L','$')
+map("i", "jk", "<Esc>", { desc = "挿入モードを終了" })
 
-Map('n','<CR>','o<Esc>')
-Map('n','<S-CR>','<S-o><Esc>')
-Map('n','<BS>','i<BS><Esc>')
-Map('n','U','<C-r>')
-Map('n','==',"gg=G''")
+map("v", "v", "<C-v>", { desc = "矩形選択に切り替え" })
+map("v", "<C-c>", '"+y', { desc = "選択範囲をコピー" })
+map("v", "<C-x>", '"+d', { desc = "選択範囲を切り取り" })
+map("v", ",", "<Esc>ggVG", { desc = "全体を選択" })
+map("v", "jk", "<Esc>", { desc = "選択を解除" })
 
-Map('i','jk','<Esc>')
-
-Map('v','v','<C-v>')
-Map('v','<C-c>','"+y')
-Map('v','<C-x>','"+d')
-Map('v',',','<Esc>ggVG')
-Map('v','jk','<Esc>')
-
-Map('v','H','0')
-Map('v','J','10j')
-Map('v','K','10k')
-Map('v','L','$')
-
-vim.keymap.set("n", "<leader>nf", function()
-  vim.cmd("enew")      -- 空の新規バッファ
+map("n", "<leader>nf", function()
+  vim.cmd("enew") -- 空の新規バッファ
   vim.cmd("startinsert") -- すぐ入力モード
-end, { desc = "New file (buffer)" })
+end, { desc = "新規ファイルを作成" })
 
-Map('n','<C-w>v',':vs<CR>')
-Map('n','<C-w>h',':sp<CR>')
+map("n", "<C-w>v", ":vs<CR>", { desc = "ウィンドウを左右に分割" })
+map("n", "<C-w>h", ":sp<CR>", { desc = "ウィンドウを上下に分割" })
+-- 通常版では Dial と Conform が担当する。
+if vim.g.vscode ~= nil then
+  map("n", "<C-d>", "<C-x>", { desc = "数値を減らす" })
+  map("n", "==", "gg=G''", { desc = "ファイル全体のインデントを整える" })
+end

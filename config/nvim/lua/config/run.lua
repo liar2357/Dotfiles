@@ -1,8 +1,7 @@
--- lua/config/submode_conf.lua
 local M = {}
 
 -- toggleterm を開いてコマンド実行する共通関数
-local function exec_in_toggleterm(cmd, cwd)
+local function exec_in_toggleterm(cmd)
   vim.cmd("TermExec cmd='" .. cmd .. "'")
 end
 
