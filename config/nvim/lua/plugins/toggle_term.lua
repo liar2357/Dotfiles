@@ -37,9 +37,40 @@ return {
       '<Cmd>execute v:count . "ToggleTerm"<CR>',
       { silent = true, desc = "端末を開閉" }
     )
+    local codex
+    local function toggle_codex()
+      if not codex or not codex.bufnr or not vim.api.nvim_buf_is_valid(codex.bufnr) then
+        if vim.fn.executable("codex") == 0 then
+          vim.notify("Codex CLI が見つかりません。PATH を確認してください。", vim.log.levels.ERROR)
+          return
+        end
+        codex = require("toggleterm.terminal").Terminal:new({
+          cmd = "codex",
+          dir = vim.fn.getcwd(),
+          direction = "float",
+          hidden = true,
+          close_on_exit = true,
+          float_opts = {
+            width = function() return math.floor(vim.o.columns * 0.9) end,
+            height = function() return math.floor(vim.o.lines * 0.85) end,
+          },
+          on_create = function(term)
+            vim.keymap.set("t", "<F12>", toggle_codex, { buffer = term.bufnr, desc = "Codex を非表示" })
+          end,
+        })
+      end
+      codex:toggle()
+    end
+    vim.api.nvim_create_user_command("Codex", toggle_codex, { desc = "Codex を開閉" })
+    vim.keymap.set("n", "<F12>", toggle_codex, { desc = "Codex を開閉" })
+
     vim.api.nvim_create_autocmd("TermOpen", {
       pattern = "term://*toggleterm#*",
       callback = function(event)
+        -- Codex には Esc やチャット本文中の jk、Space をそのまま渡す。
+        if codex and event.buf == codex.bufnr then
+          return
+        end
         local function opts(desc)
           return { buffer = event.buf, silent = true, desc = desc }
         end
