@@ -148,6 +148,7 @@ LSP 接続後はバッファ内の `gd` と `gr` が Glance より優先され�
 | `<C-r>` | 通常・挿入モードで[ファイル種別に応じたコマンド](lua/config/run.lua)を実行 |
 | `<C-m>` | 通常・挿入モードで [Markdown モード](lua/config/markdown.lua)に入る。終了は `jk` または Esc |
 | `<leader>t` | 通常・端末モードで ToggleTerm を開閉。挿入モードの Space は空白を入力。端末内の `jk` または Esc で通常モードに戻る |
+| `F12` / `:Codex` | 通常モードから現在の作業ディレクトリで Codex CLI を起動（PATH に `codex` が必要）。チャット中も F12 で非表示にでき、再表示すると同じ会話を続けられる。Esc と `jk` は Codex に渡す。終了は `/quit` |
 | `j` / `k` | 長押しで加速移動 |
 | `<leader>nh` / `<leader>ni` | Noice 履歴の表示／Noice 全体の切り替え |
 

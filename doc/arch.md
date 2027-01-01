@@ -185,7 +185,7 @@ lazy.nvim が `lua/plugins/*.lua` を自動検出する。追加時は各ファ�
 | [`config/nvim/lua/plugins/submode.lua`](../config/nvim/lua/plugins/submode.lua) | サブモード |
 | [`config/nvim/lua/plugins/surround.lua`](../config/nvim/lua/plugins/surround.lua) | 囲み文字の編集 |
 | [`config/nvim/lua/plugins/telescope.lua`](../config/nvim/lua/plugins/telescope.lua) | ファジー検索 |
-| [`config/nvim/lua/plugins/toggle_term.lua`](../config/nvim/lua/plugins/toggle_term.lua) | 端末 |
+| [`config/nvim/lua/plugins/toggle_term.lua`](../config/nvim/lua/plugins/toggle_term.lua) | 通常端末と、外部コマンド `codex` を実行する専用のフロート端末を管理。F12 または `:Codex` で同じセッションを開閉 |
 | [`config/nvim/lua/plugins/translator.lua`](../config/nvim/lua/plugins/translator.lua) | 翻訳 |
 | [`config/nvim/lua/plugins/treesitter.lua`](../config/nvim/lua/plugins/treesitter.lua) | パーサー導入、ファイル種別ごとの強調表示、旧 TSPlaygroundToggle の互換処理 |
 | [`config/nvim/lua/plugins/treesj.lua`](../config/nvim/lua/plugins/treesj.lua) | コードの分割・結合 |
